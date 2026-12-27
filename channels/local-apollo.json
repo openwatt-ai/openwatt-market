@@ -30,6 +30,15 @@
     "path": "/user",
     "expectedStatus": 200
   },
+  "relogin": {
+    "strategy": "form-post",
+    "loginEndpoint": "http://apollo.localhost:8070/api/login",
+    "contentType": "application/json",
+    "usernameField": "username",
+    "passwordField": "password",
+    "loginUrl": "http://apollo.localhost:8070/signin",
+    "autoRetryOnExpired": true
+  },
   "expiredWhen": {
     "httpStatuses": [
       401,
