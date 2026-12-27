@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "market": {
+    "name": "OpenWatt Official Market",
+    "description": "Official decentralized GitHub Skill & Channel Marketplace for OpenWatt"
+  },
+  "updatedAt": "2026-12-27T07:50:14Z",
+  "skills": [
+    {
+      "name": "openwatt-hello",
+      "title": "openwatt-hello",
+      "description": "Official starter skill for verifying OpenWatt GitHub Market discovery, installation, and 14-Agent symlink distribution.",
+      "version": "0.1.0",
+      "path": "skills/openwatt-hello",
+      "author": "openwatt-ai",
+      "tags": [
+        "starter",
+        "example",
+        "openwatt"
+      ]
+    }
+  ],
+  "channels": []
+}
