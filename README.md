@@ -1,45 +1,61 @@
-# OpenWatt Official Skill & Channel Market
+<div align="center">
 
-Official default GitHub marketplace repository for [OpenWatt](https://github.com/openwatt-ai/openwatt) (`openwatt-ai/openwatt-market`).
+# 🏪 OpenWatt Official Market
 
-This repository is pre-configured as the `official` market source in OpenWatt out of the box.
+**Official default GitHub Skill & Declarative Channel Marketplace for [OpenWatt](https://github.com/openwatt-ai/openwatt)**
 
-## Directory Layout
+[![License: MITNC](https://img.shields.io/badge/License-MITNC%20(Non--Commercial)-blue.svg)](./LICENSE)
+[![OpenWatt](https://img.shields.io/badge/OpenWatt-openwatt--ai%2Fopenwatt-2563eb.svg)](https://github.com/openwatt-ai/openwatt)
+
+**English** | [简体中文](./README.zh-CN.md)
+
+</div>
+
+---
+
+## Overview
+
+`openwatt-ai/openwatt-market` is the official decentralized GitHub marketplace pre-configured as `official` in every OpenWatt installation. It hosts community-contributed **Coding Agent Skills** (`skills/`) and zero-credential **Declarative Custom Auth Channels** (`channels/`), indexed automatically in [`registry.json`](./registry.json).
+
+## Repository Layout
 
 ```text
 .
-├─ registry.json                        # Auto-built index of all skills & channels
+├─ registry.json                        # Auto-generated index of all skills & channels
 ├─ skills/<skill-name>/
 │   ├─ SKILL.md                         # Required YAML frontmatter: name, description, version
 │   ├─ openwatt.json                    # Optional: { "version": "1.0.0", "authChannel": "<channel-id>" }
 │   └─ scripts/                         # Optional CLI scripts + __tests__/
-├─ channels/<channel-id>.json           # Zero-credential AuthChannelSpec v1 declarations
-├─ scripts/build-registry.py            # Local & CI validator + registry.json generator
-└─ .github/workflows/build-registry.yml # Validates PRs and updates registry.json on merge
+├─ channels/<channel-id>.json           # Optional zero-credential AuthChannelSpec v1 JSON
+├─ scripts/build-registry.py            # Local & CI validator + registry.json builder
+└─ .github/workflows/build-registry.yml # Validates PRs & updates registry.json on merge
 ```
 
-## Browse & Install Skills
+## Browse & Install
 
 ```bash
 openwatt market search --refresh
 openwatt market install openwatt-hello --market official
 ```
 
-## Publish a Skill (Fork + Pull Request)
+## Contribute a Skill or Channel (Fork + Pull Request)
 
 ```bash
 # Authenticate once with GitHub CLI
 gh auth login
 
-# Validate locally and open a PR automatically
+# Validate locally and open a Pull Request automatically
 openwatt market publish ./my-skill --to official
+
+# Include a local zero-credential declarative channel spec alongside your skill
+openwatt market publish ./my-skill --to official --channel my-channel
 ```
 
-### Contribution Security Rules
+### Security & Quality Gate (Enforced by CI)
 
-1. **Zero secrets or credentials**: Never commit tokens, cookies, passwords, `.env`, or private keys.
-2. **Concrete channel hosts only**: Declarative channels under `channels/` MUST NOT contain wildcard hosts (`*`), `localhost`, loopback (`127.*`), or metadata IPs (`169.254.*`).
-3. **Exact naming**: `SKILL.md` frontmatter `name` MUST match the folder name (`^[a-z0-9][a-z0-9-]{1,62}$`).
+1. **Zero secrets**: Never commit tokens, cookies, passwords, `.env` files, or private keys.
+2. **Concrete hosts only**: Declarative channels under `channels/` MUST NOT contain wildcard hosts (`*`), `localhost`, loopback (`127.*`), or cloud metadata IPs (`169.254.*`).
+3. **Strict naming**: `SKILL.md` frontmatter `name` MUST match its directory name (`^[a-z0-9][a-z0-9-]{1,62}$`).
 
 ## License
 

@@ -1,0 +1,62 @@
+<div align="center">
+
+# 🏪 OpenWatt 官方技能与通道市场
+
+**[OpenWatt](https://github.com/openwatt-ai/openwatt) 官方默认去中心化 GitHub Skill & 声明式通道市场仓库**
+
+[![License: MITNC](https://img.shields.io/badge/License-MITNC%20(非商业开源)-blue.svg)](./LICENSE)
+[![OpenWatt](https://img.shields.io/badge/OpenWatt-openwatt--ai%2Fopenwatt-2563eb.svg)](https://github.com/openwatt-ai/openwatt)
+
+[English](./README.md) | **简体中文**
+
+</div>
+
+---
+
+## 简介
+
+`openwatt-ai/openwatt-market` 是 OpenWatt 开箱默认预置的官方市场源（别名 `official`）。仓库通过纯 Git 托管社区贡献的 **Coding Agent Skills**（`skills/`）与零凭据 **声明式自定义鉴权通道**（`channels/`），并由 GitHub Actions 自动校验和生成 [`registry.json`](./registry.json) 索引。
+
+## 目录规范
+
+```text
+.
+├─ registry.json                        # 自动构建的市场索引（技能 + 通道）
+├─ skills/<skill-name>/
+│   ├─ SKILL.md                         # 必含 YAML frontmatter：name、description、version
+│   ├─ openwatt.json                    # 可选元数据：{ "version": "1.0.0", "authChannel": "<channel-id>" }
+│   └─ scripts/                         # 可选脚本与 __tests__/ 单测
+├─ channels/<channel-id>.json           # 可选零凭据 AuthChannelSpec v1 通道声明
+├─ scripts/build-registry.py            # 本地与 CI 校验 + registry.json 构建脚本
+└─ .github/workflows/build-registry.yml # PR 自动安检 + 合并回 main 后自动更新索引
+```
+
+## 搜索与安装技能
+
+```bash
+openwatt market search --refresh
+openwatt market install openwatt-hello --market official
+```
+
+## 贡献与发布技能（自动 Fork + Pull Request）
+
+```bash
+# 首次使用 GitHub CLI 完成本机登录
+gh auth login
+
+# 自动执行本地安全门禁校验，并一键 Fork + 创建 PR
+openwatt market publish ./my-skill --to official
+
+# 若技能依赖自定义浏览器会话通道，可一并附带零凭据通道声明
+openwatt market publish ./my-skill --to official --channel my-channel
+```
+
+### 安全与质量门禁（CI 强制拦截）
+
+1. **严禁携带任何凭据**：禁止提交 Token、Cookie、密码、`.env` 或私钥。
+2. **严格域名白名单**：`channels/*.json` 严禁包含通配符（`*`）、`localhost`、回环地址（`127.*`）及元数据 IP（`169.254.*`）。
+3. **目录名严格一致**：`SKILL.md` frontmatter 中的 `name` 必须与所在目录名完全一致（`^[a-z0-9][a-z0-9-]{1,62}$`）。
+
+## 开源协议
+
+本仓库采用 **MIT Non-Commercial License (MITNC)** 非商业开源协议，详见 [LICENSE](./LICENSE)。
