@@ -11,6 +11,8 @@
 
 </div>
 
+![OpenWatt Architecture](./docs/assets/architecture.jpg)
+
 ---
 
 ## Overview

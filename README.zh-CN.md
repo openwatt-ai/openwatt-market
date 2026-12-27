@@ -11,6 +11,8 @@
 
 </div>
 
+![OpenWatt 整体架构图](./docs/assets/architecture.zh-CN.jpg)
+
 ---
 
 ## 简介
