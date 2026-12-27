@@ -4,7 +4,7 @@
 
 **[OpenWatt](https://github.com/openwatt-ai/openwatt) 官方默认去中心化 GitHub Skill & 声明式通道市场仓库**
 
-[![License: MITNC](https://img.shields.io/badge/License-MITNC%20(非商业开源)-blue.svg)](./LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](./LICENSE)
 [![OpenWatt](https://img.shields.io/badge/OpenWatt-openwatt--ai%2Fopenwatt-2563eb.svg)](https://github.com/openwatt-ai/openwatt)
 
 [English](./README.md) | **简体中文**
@@ -61,4 +61,4 @@ openwatt market publish ./my-skill --to official --channel my-channel
 
 ## 开源协议
 
-本仓库采用 **MIT Non-Commercial License (MITNC)** 非商业开源协议，详见 [LICENSE](./LICENSE)。
+本仓库采用 **GNU Affero General Public License v3.0 (AGPL-3.0)** 协议，详见 [LICENSE](./LICENSE)。如需闭源商业授权，请联系维护者。
