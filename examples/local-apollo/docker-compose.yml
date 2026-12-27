@@ -1,0 +1,28 @@
+# Optional: Official open-source Apache Apollo QuickStart via Docker Compose.
+# Use `./start-apollo.sh --docker` if you prefer a full JVM + MySQL Apollo Portal on :8070.
+services:
+  apollo-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:13306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  apollo-quick-start:
+    image: apolloconfig/apollo-quick-start:latest
+    depends_on:
+      apollo-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://apollo-db:3306/ApolloConfigDB?characterEncoding=utf8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+    ports:
+      - "127.0.0.1:8070:8070"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8090:8090"

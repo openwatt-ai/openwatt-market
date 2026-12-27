@@ -1,0 +1,6 @@
+{
+  "version": "0.1.0",
+  "auth": "custom-channel",
+  "authChannel": "local-apollo",
+  "minOpenWatt": "0.1.0"
+}

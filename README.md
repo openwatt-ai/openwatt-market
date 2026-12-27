@@ -17,7 +17,17 @@
 
 ## Overview
 
-`openwatt-ai/openwatt-market` is the official decentralized GitHub marketplace pre-configured as `official` in every OpenWatt installation. It hosts community-contributed **Coding Agent Skills** (`skills/`) and zero-credential **Declarative Custom Auth Channels** (`channels/`), indexed automatically in [`registry.json`](./registry.json).
+`openwatt-ai/openwatt-market` is the official **showcase & starter template marketplace** pre-configured as `official` in OpenWatt.
+
+> **For Enterprise Teams**: Treat this repository as a reference example and template. Organizations should fork or create their own **private GitHub / GitHub Enterprise repository** (`openwatt market add https://github.com/<your-org>/<your-market> --id corp --private`) to host internal custom channels and business skills privately.
+
+### Featured End-to-End Example: Local Apache Apollo Portal
+
+Want to see how OpenWatt turns a pre-AI web console into a local Agent skill with zero backend changes?
+
+- **Walkthrough & Local Launcher**: [`examples/local-apollo/README.md`](./examples/local-apollo/README.md) (`./examples/local-apollo/start-apollo.sh`, zero-dependency Python mode + optional Docker mode)
+- **Declarative Channel**: [`channels/local-apollo.json`](./channels/local-apollo.json) (read-only `cookie-relay` for `apollo.localhost:8070`, zero credentials)
+- **Companion Skill**: [`skills/apollo-config-demo/`](./skills/apollo-config-demo/SKILL.md) (queries apps, envs & configs with automatic secret redaction)
 
 ## Repository Layout
 

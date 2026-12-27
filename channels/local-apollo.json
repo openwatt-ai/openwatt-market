@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "local-apollo",
+  "name": "Local Apollo Portal (Demo)",
+  "description": "Zero-credential declarative cookie-relay channel for the local Apollo Config Portal demo at http://apollo.localhost:8070 (read-only GET only).",
+  "version": "0.1.0",
+  "author": "openwatt-ai",
+  "baseUrl": "http://apollo.localhost:8070",
+  "allowedHosts": [
+    "apollo.localhost:8070"
+  ],
+  "loginUrl": "http://apollo.localhost:8070/signin",
+  "security": {
+    "allowedMethods": [
+      "GET"
+    ],
+    "pathPrefixes": [
+      "/user",
+      "/apps"
+    ],
+    "readOnlyDefault": true
+  },
+  "transport": {
+    "type": "cookie-relay",
+    "credentials": "include",
+    "redirect": "manual"
+  },
+  "probe": {
+    "method": "GET",
+    "path": "/user",
+    "expectedStatus": 200
+  },
+  "expiredWhen": {
+    "httpStatuses": [
+      401,
+      403
+    ],
+    "redirectToPatterns": [
+      "/signin"
+    ]
+  }
+}

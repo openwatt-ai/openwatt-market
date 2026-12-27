@@ -4,8 +4,24 @@
     "name": "OpenWatt Official Market",
     "description": "Official decentralized GitHub Skill & Channel Marketplace for OpenWatt"
   },
-  "updatedAt": "2026-12-27T07:56:54Z",
+  "updatedAt": "2026-12-27T08:58:05Z",
   "skills": [
+    {
+      "name": "apollo-config-demo",
+      "title": "apollo-config-demo",
+      "description": "Example OpenWatt skill querying a local Apollo Config Portal via the declarative `local-apollo` browser-session channel (read-only, auto-redacts secret values). Demonstrates how to bridge legacy web portals to local Coding Agents.",
+      "version": "0.1.0",
+      "path": "skills/apollo-config-demo",
+      "author": "openwatt-ai",
+      "tags": [
+        "apollo",
+        "config",
+        "example",
+        "channel",
+        "demo"
+      ],
+      "authChannel": "local-apollo"
+    },
     {
       "name": "openwatt-hello",
       "title": "openwatt-hello",
@@ -20,5 +36,17 @@
       ]
     }
   ],
-  "channels": []
+  "channels": [
+    {
+      "id": "local-apollo",
+      "name": "Local Apollo Portal (Demo)",
+      "version": "0.1.0",
+      "authKind": "cookie-relay",
+      "allowedHosts": [
+        "apollo.localhost:8070"
+      ],
+      "hasWrite": false,
+      "path": "channels/local-apollo.json"
+    }
+  ]
 }

@@ -17,7 +17,17 @@
 
 ## 简介
 
-`openwatt-ai/openwatt-market` 是 OpenWatt 开箱默认预置的官方市场源（别名 `official`）。仓库通过纯 Git 托管社区贡献的 **Coding Agent Skills**（`skills/`）与零凭据 **声明式自定义鉴权通道**（`channels/`），并由 GitHub Actions 自动校验和生成 [`registry.json`](./registry.json) 索引。
+`openwatt-ai/openwatt-market` 是 OpenWatt 开箱默认预置的**官方示例与模板市场仓库**（别名 `official`）。
+
+> **企业使用说明**：本仓库仅用于展示 OpenWatt 市场规范与实战示例。**企业团队应当 Fork 本仓库或新建自己的私有 GitHub / GitHub Enterprise 仓库**，通过 `openwatt market add https://github.com/<your-org>/<your-market> --id corp --private` 接入，用于沉淀和管理企业内部专属的自定义通道与业务 Skill。
+
+### 精选端到端示例：本地 Apollo 配置中心接入实战
+
+想亲手体验「如何用 OpenWatt 零后端改造创建一个自定义 Channel + Apollo Skill」？直接按示例跑一遍即可：
+
+- **完整图文教程与一键启动脚本**：[`examples/local-apollo/README.zh-CN.md`](./examples/local-apollo/README.zh-CN.md)（提供 `./examples/local-apollo/start-apollo.sh` 零依赖秒启模式与可选 Docker 模式）
+- **声明式通道示例**：[`channels/local-apollo.json`](./channels/local-apollo.json)（针对 `apollo.localhost:8070` 的只读 `cookie-relay` 规范，零明文凭据）
+- **配套技能示例**：[`skills/apollo-config-demo/`](./skills/apollo-config-demo/SKILL.md)（查询应用、环境与配置项，自动脱敏密码/密钥字段）
 
 ## 目录规范
 
